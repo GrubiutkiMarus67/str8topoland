@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Str8 To Poland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> STR8 TO POLAND <span class="muted">• marketplace w budowie</span></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Str8 To Poland — strona główna"><span class="brand-mark">S</span><span>STR8<span class="orange">TO</span>POLAND</span></a>
+    <nav class="nav">
+      <button class="nav-link active" data-view="home">Strona główna</button>
+      <button class="nav-link" data-view="report">Zgłoś</button>
+      <button class="nav-link" data-view="trust">Trust Pilot</button>
+      <button class="nav-link hidden" id="sellNav" data-view="sell">Sprzedaj</button>
+      <button class="nav-link hidden" id="adminNav" data-view="admin">Admin</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="cartBtn" title="Koszyk">🛒 <span id="cartCount">0</span></button>
+      <button class="btn btn-ghost" id="loginBtn">Zaloguj</button>
+      <button class="avatar hidden" id="accountBtn" title="Konto">U</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Otwórz menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="line"></span> RESALE. REDEFINED.</div>
+        <h1>Znajdź swój<br><span class="gradient">następny deal.</span></h1>
+        <p>Odkrywaj produkty od niezależnych sprzedawców. Wszystko w jednym miejscu, prosto i przejrzyście.</p>
+        <div class="hero-actions"><button class="btn btn-primary" id="browseBtn">Przeglądaj produkty <span>↗</span></button><span class="shipping-note">📦 Dostawa InPost · 13 zł / sprzedawca</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-card"><span class="hero-card-label">STR8 / DROP 001</span><div class="hero-symbol">S<span>8</span></div><div class="hero-card-bottom"><b>GOOD FINDS ONLY.</b><span>POLAND · 2026</span></div></div>
+        <div class="float-tag tag-one">NEW DROP <b>↗</b></div><div class="float-tag tag-two">13 PLN <small>INPOST</small></div>
+      </div>
+    </section>
+
+    <section class="market section" id="market">
+      <div class="section-heading"><div><div class="eyebrow"><span class="line"></span> CURATED FINDS</div><h2>Odkryj produkty<span class="orange">.</span></h2></div><div class="result-count" id="resultCount">0 produktów</div></div>
+      <div class="toolbar">
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Szukaj produktu lub sprzedawcy..." autocomplete="off"></label>
+        <select id="sortSelect" aria-label="Sortowanie"><option value="new">Najnowsze</option><option value="low">Cena: od najniższej</option><option value="high">Cena: od najwyższej</option></select>
+      </div>
+      <div class="chips"><button class="chip active" data-category="all">Wszystko</button><button class="chip" data-category="Sneakers">Sneakers</button><button class="chip" data-category="Ubrania">Ubrania</button><button class="chip" data-category="Elektronika">Elektronika</button><button class="chip" data-category="Inne">Inne</button></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">⌕</div><h3>Nic tu nie ma</h3><p>Spróbuj zmienić wyszukiwaną frazę.</p></div>
+    </section>
+
+    <section class="feature-strip"><div><span class="feature-icon">↗</span><b>Odkrywaj</b><small>Produkty od różnych sprzedawców</small></div><div><span class="feature-icon">◇</span><b>Przejrzyste zasady</b><small>Jasne ceny i koszty dostawy</small></div><div><span class="feature-icon">⌁</span><b>InPost</b><small>13 zł za paczkę od sprzedawcy</small></div></section>
+
+    <section class="content-view hidden" id="reportView">
+      <div class="eyebrow"><span class="line"></span> HELP CENTER</div><h2>W czym możemy pomóc<span class="orange">?</span></h2>
+      <p class="subheading">Wybierz temat zgłoszenia. Odpowiedź będzie dostępna po zalogowaniu.</p>
+      <form class="panel form-panel" id="reportForm"><label>Rodzaj zgłoszenia<select id="reportType" required><option value="Oszustwo">Zgłoś oszustwo</option><option value="Dostęp do sprzedaży">Złóż prośbę o dostęp do sprzedawania</option><option value="Błąd strony">Zgłoś błąd w stronie internetowej</option></select></label><label>Opis<textarea id="reportBody" required minlength="10" placeholder="Opisz dokładnie sprawę..." rows="6"></textarea></label><button class="btn btn-primary">Wyślij zgłoszenie</button></form>
+    </section>
+
+    <section class="content-view hidden" id="trustView"><div class="eyebrow"><span class="line"></span> COMMUNITY</div><h2>Zaufanie buduje się razem<span class="orange">.</span></h2><p class="subheading">Oceny i opinie będą dostępne przy zweryfikowanych transakcjach. Nie wyświetlamy fikcyjnych recenzji.</p><div class="panel trust-panel"><div class="trust-score">—<small>/ 5</small></div><div><b>Opinie społeczności</b><p>Brak ocen. Bądź jednym z pierwszych użytkowników.</p></div></div></section>
+
+    <section class="content-view hidden" id="sellView"><div class="eyebrow"><span class="line"></span> SELLER STUDIO</div><h2>Dodaj produkt<span class="orange">.</span></h2><p class="subheading">Wystaw produkt na Str8 To Poland. Prowizja platformy wynosi 10% od sprzedaży.</p><form class="panel form-panel" id="productForm"><label>Nazwa produktu<input id="productName" required maxlength="90" placeholder="np. Nike Dunk Low"></label><label>Kategoria<select id="productCategory"><option>Sneakers</option><option>Ubrania</option><option>Elektronika</option><option>Inne</option></select></label><label>Wariant / opis<input id="productVariant" placeholder="np. rozmiar 42, kolor black"></label><label>Cena (zł)<input id="productPrice" type="number" min="1" step="0.01" required placeholder="199.99"></label><label>Zdjęcie produktu<input id="productImage" type="url" placeholder="https://..."></label><button class="btn btn-primary">Dodaj produkt</button></form></section>
+
+    <section class="content-view hidden" id="adminView"><div class="eyebrow"><span class="line"></span> CONTROL ROOM</div><h2>Panel administratora<span class="orange">.</span></h2><div class="admin-tabs"><button class="chip active" data-admin="products">Produkty</button><button class="chip" data-admin="orders">Status paczek</button><button class="chip" data-admin="sellers">Sprzedawcy</button><button class="chip" data-admin="reports">Zgłoszenia</button><button class="chip" data-admin="settings">Ustawienia</button></div><div id="adminContent" class="panel admin-content"></div></section>
+
+    <section class="content-view hidden" id="cartView"><div class="eyebrow"><span class="line"></span> YOUR SELECTION</div><h2>Twój koszyk<span class="orange">.</span></h2><div id="cartContent"></div></section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">S</span><span>STR8<span class="orange">TO</span>POLAND</span></a><span>Resale. Redefined.</span><span>© 2026 Str8 To Poland</span></footer>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose">×</button><div class="eyebrow"><span class="line"></span> STR8 ACCOUNT</div><h2 id="modalTitle">Witaj ponownie<span class="orange">.</span></h2><p class="modal-sub">Zaloguj się, aby zamawiać i korzystać z pełnych funkcji.</p><div class="auth-switch"><button class="active" data-auth="login">Logowanie</button><button data-auth="register">Rejestracja</button></div><form id="authForm"><label>E-mail<input type="email" id="authEmail" required placeholder="twoj@email.com"></label><label>Hasło<input type="password" id="authPassword" required minlength="6" placeholder="Minimum 6 znaków"></label><button class="btn btn-primary full">Kontynuuj <span>↗</span></button></form><button class="btn btn-google full" id="googleBtn"><b>G</b> Kontynuuj z Google</button><p class="fine-print">Tryb demonstracyjny: konta są zapisywane lokalnie na tym urządzeniu. Nie wpisuj prawdziwego hasła.</p></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
